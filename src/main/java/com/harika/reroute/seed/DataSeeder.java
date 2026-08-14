@@ -321,9 +321,8 @@ public class DataSeeder implements CommandLineRunner {
             System.out.println("Donation relationships created successfully!");
 
         } catch (Exception e) {
-
-            System.err.println("Error seeding data: " + e.getMessage());
-
+            System.err.println("Error seeding data:");
+            e.printStackTrace();
         }
     }
 }

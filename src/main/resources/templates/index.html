@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ReRoute - Food Redistribution</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>ReRoute</h1>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a href="#how-it-works">How It Works</a>
+        <a th:href="@{/donations}">Donations</a>
+    </nav>
+</header>
+
+<main>
+
+    <section>
+
+        <h2>Redirect surplus food where it is needed.</h2>
+
+        <p>
+            ReRoute helps connect available food donations with
+            organizations that need them.
+        </p>
+
+        <p>
+            Using a graph database, ReRoute explores relationships
+            between donations, food types, locations, and organizations
+            to find suitable matches.
+        </p>
+
+        <a th:href="@{/donations}">
+            Explore Donations →
+        </a>
+
+    </section>
+    <section id="how-it-works" class="how-it-works">
+
+        <h2>How ReRoute Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>1. Food becomes available</h3>
+                <p>
+                    A donor adds surplus food that can be redistributed.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>2. ReRoute explores connections</h3>
+                <p>
+                    The graph connects donations with food types, locations,
+                    and organizations that have specific needs.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>3. Suitable matches are found</h3>
+                <p>
+                    Organizations with compatible food needs and locations
+                    are recommended.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+</body>
+</html>

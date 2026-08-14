@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ReRoute - Available Donations</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<header>
+    <h1>
+        <a th:href="@{/}">ReRoute</a>
+    </h1>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/#how-it-works}">How It Works</a>
+        <a th:href="@{/donations}">Donations</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Available Food Donations</h1>
+
+    <div class="empty-state" th:if="${#lists.isEmpty(donations)}">
+        <p>No donations available right now.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(donations)}">
+
+        <div class="card" th:each="donation : ${donations}">
+
+            <h2 th:text="${donation.name}">Donation Name</h2>
+
+            <p>
+                Food Type:
+                <span th:text="${donation.foodType}">Food Type</span>
+            </p>
+
+            <p>
+                Quantity:
+                <span th:text="${donation.quantity}">Quantity</span>
+            </p>
+
+            <p>
+                Area:
+                <span th:text="${donation.area}">Area</span>
+            </p>
+
+            <p th:if="${donation.expiryHours <= 4}" class="urgent">
+                ⚠ Expires in
+                <span th:text="${donation.expiryHours}">Hours</span>
+                hours — urgent
+            </p>
+
+            <p th:unless="${donation.expiryHours <= 4}">
+                Expires in
+                <span th:text="${donation.expiryHours}">Hours</span>
+                hours
+            </p>
+
+            <a th:href="@{/matches/{id}(id=${donation.id})}">
+                Find Matches →
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ReRoute - Matches</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header>
+    <h1>
+        <a th:href="@{/}">ReRoute</a>
+    </h1>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/#how-it-works}">How It Works</a>
+        <a th:href="@{/donations}">Donations</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Matching Organizations</h1>
+
+    <!-- Shown when no matches exist -->
+    <div class="empty-state" th:if="${#lists.isEmpty(matches)}">
+
+        <h2>No matches found</h2>
+
+        <p>
+            We couldn't find any suitable organizations for this donation.
+        </p>
+
+        <a th:href="@{/donations}">
+            ← Back to Donations
+        </a>
+
+    </div>
+
+
+    <!-- Shown when matches exist -->
+    <div th:unless="${#lists.isEmpty(matches)}">
+
+        <div class="card" th:each="match : ${matches}">
+
+            <h2 th:text="${match.name}">
+                Organization Name
+            </h2>
+
+            <p><strong>Why this match?</strong></p>
+
+            <p>
+                ✓ Needs
+                <span th:text="${match.foodType}">
+                    Food Type
+                </span>
+            </p>
+
+            <p>
+                ✓ Located in
+                <span th:text="${match.area}">
+                    Area
+                </span>
+            </p>
+
+            <p>
+                ✓ Can support up to
+                <span th:text="${match.capacity}">
+                    100
+                </span>
+                people
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
